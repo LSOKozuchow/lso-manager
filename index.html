@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pl">
 
@@ -206,8 +207,96 @@
 
 function sprawdzObecnosc() {
 
-    alert("Moduł obecności przygotujemy w następnym kroku.");
+    document.body.innerHTML = `
 
+        <div style="
+            max-width:700px;
+            margin:auto;
+            padding:40px 20px;
+            text-align:center;
+            font-family:Arial,sans-serif;
+            color:white;
+        ">
+
+            <h1>⛪ Sprawdź obecność</h1>
+
+            <p style="font-size:18px;">
+                Wybierz rodzaj służby:
+            </p>
+
+            <button
+                onclick="wyborMsza()"
+                style="
+                    width:90%;
+                    max-width:350px;
+                    padding:18px;
+                    margin:10px;
+                    border:none;
+                    border-radius:30px;
+                    background:#1565c0;
+                    color:white;
+                    font-size:20px;
+                    cursor:pointer;
+                "
+            >
+                ⛪ Msza
+            </button>
+
+            <button
+                onclick="wyborNabozenstwo()"
+                style="
+                    width:90%;
+                    max-width:350px;
+                    padding:18px;
+                    margin:10px;
+                    border:none;
+                    border-radius:30px;
+                    background:#1565c0;
+                    color:white;
+                    font-size:20px;
+                    cursor:pointer;
+                "
+            >
+                🌸 Nabożeństwo
+            </button>
+
+            <button
+                onclick="wyborZbiorka()"
+                style="
+                    width:90%;
+                    max-width:350px;
+                    padding:18px;
+                    margin:10px;
+                    border:none;
+                    border-radius:30px;
+                    background:#1565c0;
+                    color:white;
+                    font-size:20px;
+                    cursor:pointer;
+                "
+            >
+                🧺 Zbiórka
+            </button>
+
+            <br><br>
+
+            <button
+                onclick="location.reload()"
+                style="
+                    padding:12px 30px;
+                    border:none;
+                    border-radius:30px;
+                    background:#555;
+                    color:white;
+                    font-size:16px;
+                    cursor:pointer;
+                "
+            >
+                ← Powrót
+            </button>
+
+        </div>
+    `;
 }
 
 </script>
