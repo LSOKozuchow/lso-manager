@@ -2,10 +2,11 @@
 <html lang="pl">
 
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>LSO Manager – Parafia MB Gromnicznej</title>
+<title>LSO Manager</title>
 
 <style>
 
@@ -14,104 +15,129 @@
 }
 
 body {
+
     margin: 0;
+
     min-height: 100vh;
 
     font-family: Arial, sans-serif;
 
     background:
         linear-gradient(
-            rgba(0,0,0,0.60),
-            rgba(0,0,0,0.72)
+            rgba(0,0,0,0.55),
+            rgba(0,0,0,0.65)
         );
 
     color: white;
 }
 
-button {
-    font-family: Arial, sans-serif;
-}
 
 .container {
+
     width: 100%;
     max-width: 700px;
 
     margin: auto;
 
-    padding: 25px 20px 80px;
+    padding: 30px 20px 60px;
 
     text-align: center;
 }
 
+
 .logo {
+
     font-size: 60px;
-    margin-top: 10px;
+
+    margin-top: 15px;
 }
+
 
 h1 {
+
     font-size: 34px;
-    margin: 8px 0;
+
+    margin: 10px 0 5px;
 }
 
-h2 {
-    margin-top: 0;
-}
 
 .subtitle {
+
     font-size: 18px;
+
     opacity: 0.85;
+
     margin-bottom: 30px;
 }
 
+
 .card {
+
     background: rgba(255,255,255,0.96);
+
     color: #222;
 
-    border-radius: 24px;
+    border-radius: 25px;
 
-    padding: 22px;
+    padding: 25px;
 
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 
     box-shadow:
         0 10px 30px rgba(0,0,0,0.25);
 }
 
+
 .rank {
+
     display: flex;
 
     justify-content: space-between;
+
     align-items: center;
 
-    padding: 13px 4px;
+    padding: 14px 5px;
 
     border-bottom: 1px solid #ddd;
 
-    font-size: 17px;
+    font-size: 18px;
 }
 
+
 .rank:last-child {
+
     border-bottom: none;
 }
 
+
 .points {
+
     font-weight: bold;
 }
 
-.main-button {
+
+button {
+
     width: 100%;
+
+    max-width: 500px;
 
     padding: 17px;
 
-    margin: 7px 0;
+    margin: 8px auto;
+
+    display: block;
 
     border: none;
+
     border-radius: 35px;
 
     background: #1565c0;
+
     color: white;
 
-    font-size: 19px;
+    font-size: 20px;
+
     font-weight: bold;
 
     cursor: pointer;
@@ -119,214 +145,89 @@ h2 {
     transition: 0.2s;
 }
 
-.main-button:hover {
+
+button:hover {
+
     background: #0d47a1;
+
     transform: translateY(-2px);
 }
 
-.secondary-button {
-    width: 100%;
 
-    padding: 15px;
-
-    margin: 7px 0;
-
-    border: none;
-    border-radius: 35px;
-
-    background: #424242;
-    color: white;
-
-    font-size: 18px;
-
-    cursor: pointer;
-}
-
-.secondary-button:hover {
-    background: #303030;
-}
-
-.service-button {
-    width: 100%;
-
-    max-width: 400px;
-
-    padding: 18px;
-
-    margin: 8px auto;
-
-    border: none;
-    border-radius: 35px;
-
-    background: #1565c0;
-    color: white;
-
-    font-size: 20px;
-
-    cursor: pointer;
-
-    display: block;
-}
-
-.service-button:hover {
-    background: #0d47a1;
-}
-
-.service-button.disabled {
-    background: #777;
-    cursor: not-allowed;
-    opacity: 0.7;
-}
-
-.back-button {
-    margin-top: 20px;
-
-    padding: 12px 28px;
-
-    border: none;
-    border-radius: 30px;
+.secondary {
 
     background: #555;
-    color: white;
-
-    font-size: 16px;
-
-    cursor: pointer;
 }
 
-.back-button:hover {
+
+.secondary:hover {
+
     background: #333;
 }
 
-.score-row {
-    display: flex;
 
-    justify-content: space-between;
+input {
 
-    padding: 15px 5px;
+    width: 100%;
 
-    border-bottom: 1px solid #ddd;
-
-    color: #222;
-}
-
-.score-row:last-child {
-    border-bottom: none;
-}
-
-.message {
-    margin: 20px 0;
+    max-width: 350px;
 
     padding: 15px;
 
     border-radius: 15px;
 
-    background: rgba(255,255,255,0.95);
-
-    color: #222;
-
-    font-weight: bold;
-}
-
-.input {
-    width: 100%;
-
-    padding: 16px;
-
-    border-radius: 15px;
-
-    border: 2px solid #ddd;
+    border: none;
 
     font-size: 22px;
 
     text-align: center;
 
-    margin: 10px 0;
+    margin: 15px auto;
 }
 
-.pin-display {
-    background: white;
+
+.screen {
+
+    display: none;
+}
+
+
+.screen.active {
+
+    display: block;
+}
+
+
+.message {
+
+    background: rgba(255,255,255,0.95);
 
     color: #222;
 
-    border-radius: 15px;
+    padding: 20px;
 
-    padding: 15px;
+    border-radius: 20px;
 
-    font-size: 28px;
+    margin: 20px 0;
 
-    letter-spacing: 8px;
-
-    margin: 20px auto;
-
-    max-width: 300px;
-
-    min-height: 58px;
+    font-size: 18px;
 }
 
-.pin-grid {
-    max-width: 330px;
-
-    margin: 20px auto;
-
-    display: grid;
-
-    grid-template-columns: repeat(3, 1fr);
-
-    gap: 10px;
-}
-
-.pin-key {
-    height: 65px;
-
-    border: none;
-
-    border-radius: 18px;
-
-    background: white;
-
-    color: #222;
-
-    font-size: 25px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-}
-
-.pin-key:hover {
-    background: #ddd;
-}
-
-.collection-code {
-    font-size: 25px;
-
-    text-transform: uppercase;
-
-    letter-spacing: 3px;
-}
 
 .footer {
-    position: fixed;
 
-    bottom: 0;
-    left: 0;
-    right: 0;
+    margin-top: 40px;
 
-    text-align: center;
+    font-size: 13px;
 
-    padding: 10px;
-
-    background: rgba(0,0,0,0.75);
-
-    font-size: 12px;
-
-    opacity: 0.85;
+    opacity: 0.65;
 }
 
-.small {
-    font-size: 14px;
-    opacity: 0.8;
+
+.loading {
+
+    opacity: 0.7;
+
 }
 
 </style>
@@ -336,857 +237,747 @@ h2 {
 
 <body>
 
-<div id="app"></div>
+
+<div class="container">
+
+
+<!-- =================================================
+     EKRAN GŁÓWNY
+================================================= -->
+
+<div id="home" class="screen active">
+
+    <div class="logo">
+        ⛪
+    </div>
+
+    <h1>
+        LSO Manager
+    </h1>
+
+    <div class="subtitle">
+        Parafia MB Gromnicznej
+    </div>
+
+
+    <div class="card">
+
+        <h2>
+            🏆 Ranking ministrantów
+        </h2>
+
+        <div id="ranking">
+
+            <p class="loading">
+                Ładowanie rankingu...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <button onclick="pokazEkran('obecnosc')">
+
+        SPRAWDŹ OBECNOŚĆ
+
+    </button>
+
+
+    <button onclick="pokazEkran('punktacja')">
+
+        📊 ZOBACZ PUNKTACJĘ
+
+    </button>
+
+
+    <button onclick="pokazEkran('ustawienia')">
+
+        ⚙️ USTAWIENIA
+
+    </button>
+
+
+</div>
+
+
+
+<!-- =================================================
+     WYBÓR OBECNOŚCI
+================================================= -->
+
+<div id="obecnosc" class="screen">
+
+    <h1>
+        ⛪ Sprawdź obecność
+    </h1>
+
+    <p>
+        Wybierz rodzaj służby:
+    </p>
+
+
+    <button onclick="wyborMsza()">
+
+        ⛪ Msza
+
+    </button>
+
+
+    <button onclick="wyborNabozenstwo()">
+
+        🌸 Nabożeństwo
+
+    </button>
+
+
+    <button onclick="wyborZbiorka()">
+
+        🧺 Zbiórka
+
+    </button>
+
+
+    <button
+        class="secondary"
+        onclick="pokazEkran('home')">
+
+        ← Powrót
+
+    </button>
+
+</div>
+
+
+
+<!-- =================================================
+     PIN
+================================================= -->
+
+<div id="pin" class="screen">
+
+    <h1 id="pinTytul">
+        🔐 Potwierdzenie obecności
+    </h1>
+
+    <p id="pinOpis">
+        Wpisz swój PIN.
+    </p>
+
+
+    <input
+        id="pinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="PIN">
+
+
+    <button onclick="wyslijPIN()">
+
+        POTWIERDŹ
+
+    </button>
+
+
+    <button
+        class="secondary"
+        onclick="pokazEkran('obecnosc')">
+
+        ← Powrót
+
+    </button>
+
+
+    <div id="pinKomunikat"></div>
+
+</div>
+
+
+
+<!-- =================================================
+     ZBIÓRKA
+================================================= -->
+
+<div id="zbiorka" class="screen">
+
+    <h1>
+        🧺 Zbiórka
+    </h1>
+
+    <p>
+        Wpisz numer zbiórki podany przez księdza.
+    </p>
+
+    <p>
+        Format: <b>litera + dwie cyfry</b>
+    </p>
+
+
+    <input
+        id="numerZbiorki"
+        type="text"
+        maxlength="3"
+        placeholder="A12"
+        style="text-transform:uppercase;">
+
+
+    <button onclick="sprawdzZbiorke()">
+
+        SPRAWDŹ NUMER
+
+    </button>
+
+
+    <button
+        class="secondary"
+        onclick="pokazEkran('obecnosc')">
+
+        ← Powrót
+
+    </button>
+
+
+    <div id="zbiorkaKomunikat"></div>
+
+</div>
+
+
+
+<!-- =================================================
+     PUNKTACJA
+================================================= -->
+
+<div id="punktacja" class="screen">
+
+    <h1>
+        📊 Punktacja
+    </h1>
+
+
+    <div class="card">
+
+        <h2>
+            Za co są punkty?
+        </h2>
+
+        <p>
+            ⛪ <b>Msza niedzielna</b> — 6 pkt
+        </p>
+
+        <p>
+            ⛪ <b>Msza tygodniowa</b> — 5 pkt
+        </p>
+
+        <p>
+            🌸 <b>Majowe</b> — 3 pkt
+        </p>
+
+        <p>
+            🧺 <b>Zbiórka</b> — 0 pkt
+        </p>
+
+        <hr>
+
+        <p>
+            Kolejne nabożeństwa zostaną dodane
+            w odpowiednim okresie liturgicznym.
+        </p>
+
+    </div>
+
+
+    <button
+        class="secondary"
+        onclick="pokazEkran('home')">
+
+        ← Powrót
+
+    </button>
+
+</div>
+
+
+
+<!-- =================================================
+     USTAWIENIA
+================================================= -->
+
+<div id="ustawienia" class="screen">
+
+    <h1>
+        ⚙️ Ustawienia
+    </h1>
+
+
+    <div class="message">
+
+        Prace nad tym elementem jeszcze trwają.
+
+        <br><br>
+
+        <b>Już wkrótce!</b>
+
+    </div>
+
+
+    <button
+        class="secondary"
+        onclick="pokazEkran('home')">
+
+        ← Powrót
+
+    </button>
+
+</div>
+
 
 
 <div class="footer">
+
     Program autorstwa Szymona Żakowicza
+
 </div>
+
+
+</div>
+
 
 
 <script>
 
-/* =====================================================
-   DANE DEMONSTRACYJNE
 
-   Później te dane zostaną zastąpione Google Sheets.
-   ===================================================== */
+/* =================================================
+   ADRES APPS SCRIPT
+================================================= */
 
-const ranking = [
-    { name: "Jan Kowalski", points: 120 },
-    { name: "Piotr Nowak", points: 105 },
-    { name: "Adam Wiśniewski", points: 94 },
-    { name: "Michał Kowalczyk", points: 81 },
-    { name: "Kacper Wójcik", points: 73 }
-];
+const API_URL =
+"https://script.google.com/macros/s/AKfycby-RUlqIOCRnJZLPtP9U3miKQrZlwnO7HFkvsVaFiz0dIlvvKVU2FMCV1METf0-0xmBtw/exec";
 
 
-/* Ustawienia demonstracyjne zbiórki */
 
-let collectionAvailable = true;
+/* =================================================
+   ZMIENNA WYDARZENIA
+================================================= */
 
-let currentCollectionCode = "A12";
-
-
-/* Punkty */
-
-const scoring = {
-    sundayMass: 6,
-    obligatoryWeekMass: 5,
-    normalWeekMass: 3,
-    service: 4,
-    collection: 0
-};
+let aktualneWydarzenie = "";
 
 
-/* Limit błędnych PIN-ów w wersji demonstracyjnej */
 
-let wrongAttempts = 0;
+/* =================================================
+   ZMIANA EKRANU
+================================================= */
 
-const MAX_WRONG_ATTEMPTS = 3;
+function pokazEkran(id) {
+
+    document
+        .querySelectorAll(".screen")
+        .forEach(function(ekran) {
+
+            ekran.classList.remove("active");
+
+        });
 
 
-/* Aktualnie wybrane wydarzenie */
+    document
+        .getElementById(id)
+        .classList.add("active");
 
-let selectedService = "";
-
-
-/* Aktualny PIN */
-
-let enteredPin = "";
+}
 
 
-/* =====================================================
-   EKRAN GŁÓWNY
-   ===================================================== */
 
-function showHome() {
+/* =================================================
+   KOMUNIKAT
+================================================= */
 
-    let rankingHTML = "";
+function komunikat(element, tekst) {
 
-    ranking.forEach(function(person, index) {
+    document.getElementById(element).innerHTML =
 
-        let medal;
+        '<div class="message">' +
+        tekst +
+        '</div>';
 
-        if(index === 0) medal = "🥇";
-        else if(index === 1) medal = "🥈";
-        else if(index === 2) medal = "🥉";
-        else medal = (index + 1) + ".";
+}
 
-        rankingHTML += `
-            <div class="rank">
 
-                <span>
-                    ${medal} ${person.name}
-                </span>
 
-                <span class="points">
-                    ${person.points} pkt
-                </span>
+/* =================================================
+   WYSYŁANIE DO API
+================================================= */
 
-            </div>
-        `;
+async function api(dane) {
+
+    const odpowiedz = await fetch(
+        API_URL,
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                    "text/plain;charset=utf-8"
+            },
+
+            body: JSON.stringify(dane)
+        }
+    );
+
+
+    return await odpowiedz.json();
+
+}
+
+
+
+/* =================================================
+   RANKING
+================================================= */
+
+async function pobierzRankingStrona() {
+
+    try {
+
+        const dane = await api({
+            akcja: "ranking"
+        });
+
+
+        let html = "";
+
+
+        dane.forEach(function(osoba, index) {
+
+            let medal;
+
+            if (index === 0)
+                medal = "🥇";
+
+            else if (index === 1)
+                medal = "🥈";
+
+            else if (index === 2)
+                medal = "🥉";
+
+            else
+                medal = (index + 1) + ".";
+
+
+            html +=
+
+                '<div class="rank">' +
+
+                '<span>' +
+                medal +
+                ' ' +
+                osoba.imie +
+                '</span>' +
+
+                '<span class="points">' +
+                osoba.punkty +
+                ' pkt' +
+                '</span>' +
+
+                '</div>';
+
+        });
+
+
+        document
+            .getElementById("ranking")
+            .innerHTML = html;
+
+
+    }
+
+    catch (blad) {
+
+        document
+            .getElementById("ranking")
+            .innerHTML =
+            "<p>Nie udało się pobrać rankingu.</p>";
+
+    }
+
+}
+
+
+
+/* =================================================
+   MSZA
+================================================= */
+
+async function wyborMsza() {
+
+    const wynik = await api({
+        akcja: "sprawdzMsze"
     });
 
 
-    document.getElementById("app").innerHTML = `
+    if (!wynik.dostepna) {
 
-        <div class="container">
+        alert(wynik.komunikat);
 
-            <div class="logo">
-                ⛪
-            </div>
+        return;
 
-            <h1>
-                LSO Manager
-            </h1>
-
-            <div class="subtitle">
-                Parafia MB Gromnicznej
-            </div>
-
-
-            <div class="card">
-
-                <h2>
-                    🏆 Ranking ministrantów
-                </h2>
-
-                ${rankingHTML}
-
-            </div>
-
-
-            <button
-                class="main-button"
-                onclick="showAttendance()">
-
-                SPRAWDŹ OBECNOŚĆ
-
-            </button>
-
-
-            <button
-                class="secondary-button"
-                onclick="showScoring()">
-
-                📊 ZOBACZ PUNKTACJĘ
-
-            </button>
-
-
-            <button
-                class="secondary-button"
-                onclick="showSettings()">
-
-                ⚙️ USTAWIENIA
-
-            </button>
-
-        </div>
-
-    `;
-}
-
-
-/* =====================================================
-   EKRAN WYBORU OBECNOŚCI
-   ===================================================== */
-
-function showAttendance() {
-
-    let collectionButton = "";
-
-    if(collectionAvailable) {
-
-        collectionButton = `
-            <button
-                class="service-button"
-                onclick="showCollection()">
-
-                🧺 Zbiórka
-
-            </button>
-        `;
-
-    } else {
-
-        collectionButton = `
-            <button
-                class="service-button disabled"
-                disabled>
-
-                🧺 Zbiórka – obecnie niedostępna
-
-            </button>
-        `;
     }
 
 
-    document.getElementById("app").innerHTML = `
-
-        <div class="container">
-
-            <div class="logo">
-                ⛪
-            </div>
-
-            <h1>
-                Sprawdź obecność
-            </h1>
-
-            <p>
-                Wybierz rodzaj służby:
-            </p>
+    aktualneWydarzenie =
+        wynik.wydarzenie;
 
 
-            <div class="card">
-
-                <button
-                    class="service-button"
-                    onclick="showMass()">
-
-                    ⛪ Msza
-
-                </button>
+    document
+        .getElementById("pinTytul")
+        .innerText =
+        "🔐 Potwierdzenie obecności";
 
 
-                <button
-                    class="service-button"
-                    onclick="showService()">
-
-                    🌸 Nabożeństwo
-
-                </button>
+    document
+        .getElementById("pinOpis")
+        .innerText =
+        wynik.komunikat;
 
 
-                ${collectionButton}
+    document
+        .getElementById("pinInput")
+        .value = "";
 
-            </div>
+
+    document
+        .getElementById("pinKomunikat")
+        .innerHTML = "";
 
 
-            <button
-                class="back-button"
-                onclick="showHome()">
+    pokazEkran("pin");
 
-                ← Powrót
-
-            </button>
-
-        </div>
-
-    `;
 }
 
 
-/* =====================================================
-   MSZA
-   ===================================================== */
 
-function showMass() {
-
-    selectedService = "Msza";
-
-    document.getElementById("app").innerHTML = `
-
-        <div class="container">
-
-            <div class="logo">
-                ⛪
-            </div>
-
-            <h1>
-                Msza
-            </h1>
-
-            <div class="card">
-
-                <h2>
-                    Sprawdzanie Mszy
-                </h2>
-
-                <p>
-                    System automatycznie sprawdzi,
-                    czy aktualnie można potwierdzić
-                    obecność na Mszy.
-                </p>
-
-                <p class="small">
-                    Punkty zostaną określone
-                    na podstawie harmonogramu.
-                </p>
-
-            </div>
-
-
-            <button
-                class="main-button"
-                onclick="showPin('Msza')">
-
-                POTWIERDŹ OBECNOŚĆ
-
-            </button>
-
-
-            <button
-                class="back-button"
-                onclick="showAttendance()">
-
-                ← Powrót
-
-            </button>
-
-        </div>
-
-    `;
-}
-
-
-/* =====================================================
+/* =================================================
    NABOŻEŃSTWO
-   ===================================================== */
+================================================= */
 
-function showService() {
+function wyborNabozenstwo() {
 
-    selectedService = "Nabożeństwo";
+    alert(
+        "Funkcja nabożeństw zostanie uruchomiona w odpowiednim okresie."
+    );
 
-    document.getElementById("app").innerHTML = `
-
-        <div class="container">
-
-            <div class="logo">
-                🌸
-            </div>
-
-            <h1>
-                Nabożeństwo
-            </h1>
-
-            <div class="card">
-
-                <h2>
-                    4 punkty
-                </h2>
-
-                <p>
-                    Za udział w nabożeństwie
-                    otrzymujesz <b>4 punkty</b>.
-                </p>
-
-            </div>
-
-
-            <button
-                class="main-button"
-                onclick="showPin('Nabożeństwo')">
-
-                POTWIERDŹ OBECNOŚĆ
-
-            </button>
-
-
-            <button
-                class="back-button"
-                onclick="showAttendance()">
-
-                ← Powrót
-
-            </button>
-
-        </div>
-
-    `;
 }
 
 
-/* =====================================================
+
+/* =================================================
    ZBIÓRKA
-   ===================================================== */
+================================================= */
 
-function showCollection() {
+async function wyborZbiorka() {
 
-    selectedService = "Zbiórka";
-
-
-    document.getElementById("app").innerHTML = `
-
-        <div class="container">
-
-            <div class="logo">
-                🧺
-            </div>
-
-            <h1>
-                Zbiórka
-            </h1>
-
-            <div class="card">
-
-                <h2>
-                    Numer zbiórki
-                </h2>
-
-                <p>
-                    Podaj numer zbiórki przekazany
-                    przez księdza.
-                </p>
-
-                <p class="small">
-                    Numer składa się z litery
-                    i dwóch cyfr.
-                </p>
+    const status = await api({
+        akcja: "statusZbiorki"
+    });
 
 
-                <input
-                    id="collectionInput"
-                    class="input collection-code"
-                    maxlength="3"
-                    placeholder="A12"
-                    autocomplete="off">
+    if (!status.dostepna) {
 
-            </div>
-
-
-            <button
-                class="main-button"
-                onclick="checkCollectionCode()">
-
-                DALEJ
-
-            </button>
-
-
-            <button
-                class="back-button"
-                onclick="showAttendance()">
-
-                ← Powrót
-
-            </button>
-
-        </div>
-
-    `;
-}
-
-
-/* =====================================================
-   SPRAWDZANIE NUMERU ZBIÓRKI
-   ===================================================== */
-
-function checkCollectionCode() {
-
-    const input =
-        document.getElementById("collectionInput")
-        .value
-        .trim()
-        .toUpperCase();
-
-
-    const format = /^[A-Z][0-9]{2}$/;
-
-
-    if(!format.test(input)) {
-
-        showMessage(
-            "❌ Numer musi składać się z litery i dwóch cyfr."
+        alert(
+            "🔒 Zbiórka jest obecnie niedostępna."
         );
 
         return;
+
     }
 
 
-    if(input !== currentCollectionCode) {
+    document
+        .getElementById("numerZbiorki")
+        .value = "";
 
-        showMessage(
-            "❌ Nieprawidłowy numer zbiórki."
+
+    document
+        .getElementById("zbiorkaKomunikat")
+        .innerHTML = "";
+
+
+    pokazEkran("zbiorka");
+
+}
+
+
+
+/* =================================================
+   SPRAWDZENIE ZBIÓRKI
+================================================= */
+
+async function sprawdzZbiorke() {
+
+    const numer =
+        document
+            .getElementById("numerZbiorki")
+            .value
+            .trim()
+            .toUpperCase();
+
+
+    const wynik = await api({
+
+        akcja: "sprawdzZbiorke",
+
+        numer: numer
+
+    });
+
+
+    if (!wynik.sukces) {
+
+        komunikat(
+            "zbiorkaKomunikat",
+            wynik.komunikat
         );
 
         return;
+
     }
 
 
-    showPin("Zbiórka");
+    aktualneWydarzenie =
+        "ZBIORKA";
+
+
+    document
+        .getElementById("pinTytul")
+        .innerText =
+        "🔐 Potwierdzenie zbiórki";
+
+
+    document
+        .getElementById("pinOpis")
+        .innerText =
+        "Numer zbiórki jest prawidłowy. Wpisz swój PIN.";
+
+
+    document
+        .getElementById("pinInput")
+        .value = "";
+
+
+    document
+        .getElementById("pinKomunikat")
+        .innerHTML = "";
+
+
+    pokazEkran("pin");
 
 }
 
 
-/* =====================================================
-   PUNKTACJA
-   ===================================================== */
 
-function showScoring() {
+/* =================================================
+   PIN
+================================================= */
 
-    document.getElementById("app").innerHTML = `
+async function wyslijPIN() {
 
-        <div class="container">
+    const pin =
+        document
+            .getElementById("pinInput")
+            .value
+            .trim();
 
-            <div class="logo">
-                📊
-            </div>
 
-            <h1>
-                Punktacja
-            </h1>
+    if (!/^[0-9]{4}$/.test(pin)) {
 
-
-            <div class="card">
-
-                <div class="score-row">
-                    <span>⛪ Msza niedzielna</span>
-                    <b>6 pkt</b>
-                </div>
-
-                <div class="score-row">
-                    <span>
-                        ⛪ Msza tygodniowa –
-                        dzień obowiązkowego służenia
-                    </span>
-                    <b>5 pkt</b>
-                </div>
-
-                <div class="score-row">
-                    <span>
-                        ⛪ Msza tygodniowa –
-                        inny dzień
-                    </span>
-                    <b>3 pkt</b>
-                </div>
-
-                <div class="score-row">
-                    <span>🌸 Nabożeństwo</span>
-                    <b>4 pkt</b>
-                </div>
-
-                <div class="score-row">
-                    <span>🧺 Zbiórka</span>
-                    <b>0 pkt</b>
-                </div>
-
-            </div>
-
-
-            <button
-                class="back-button"
-                onclick="showHome()">
-
-                ← Powrót
-
-            </button>
-
-        </div>
-
-    `;
-}
-
-
-/* =====================================================
-   USTAWIENIA
-   ===================================================== */
-
-function showSettings() {
-
-    document.getElementById("app").innerHTML = `
-
-        <div class="container">
-
-            <div class="logo">
-                ⚙️
-            </div>
-
-            <h1>
-                Ustawienia
-            </h1>
-
-
-            <div class="card">
-
-                <h2>
-                    Prace nad tym elementem
-                    jeszcze trwają.
-                </h2>
-
-                <p>
-                    Funkcja ustawień będzie
-                    dostępna wkrótce.
-                </p>
-
-            </div>
-
-
-            <button
-                class="back-button"
-                onclick="showHome()">
-
-                ← Powrót
-
-            </button>
-
-        </div>
-
-    `;
-}
-
-
-/* =====================================================
-   EKRAN PIN
-   ===================================================== */
-
-function showPin(service) {
-
-    selectedService = service;
-
-    enteredPin = "";
-
-    document.getElementById("app").innerHTML = `
-
-        <div class="container">
-
-            <div class="logo">
-                🔐
-            </div>
-
-            <h1>
-                Potwierdzenie obecności
-            </h1>
-
-            <p>
-                ${service}
-            </p>
-
-
-            <div class="card">
-
-                <h2>
-                    Podaj PIN
-                </h2>
-
-                <div
-                    id="pinDisplay"
-                    class="pin-display">
-
-                    &nbsp;
-
-                </div>
-
-
-                <div class="pin-grid">
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('1')">1</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('2')">2</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('3')">3</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('4')">4</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('5')">5</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('6')">6</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('7')">7</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('8')">8</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('9')">9</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="clearPin()">⌫</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="pinKey('0')">0</button>
-
-                    <button
-                        class="pin-key"
-                        onclick="submitPin()">✓</button>
-
-                </div>
-
-            </div>
-
-
-            <button
-                class="back-button"
-                onclick="showAttendance()">
-
-                ← Powrót
-
-            </button>
-
-        </div>
-
-    `;
-}
-
-
-/* =====================================================
-   KLAWIATURA PIN
-   ===================================================== */
-
-function pinKey(number) {
-
-    if(enteredPin.length >= 8) {
-        return;
-    }
-
-    enteredPin += number;
-
-    updatePinDisplay();
-}
-
-
-function clearPin() {
-
-    enteredPin =
-        enteredPin.slice(0,-1);
-
-    updatePinDisplay();
-}
-
-
-function updatePinDisplay() {
-
-    const display =
-        document.getElementById("pinDisplay");
-
-    if(!display) return;
-
-
-    if(enteredPin.length === 0) {
-
-        display.innerHTML = "&nbsp;";
-
-        return;
-    }
-
-
-    display.textContent =
-        "•".repeat(enteredPin.length);
-}
-
-
-/* =====================================================
-   WERYFIKACJA PIN – WERSJA DEMONSTRACYJNA
-
-   Prawdziwa weryfikacja będzie wykonywana
-   przez serwer po podłączeniu Google Sheets.
-   ===================================================== */
-
-function submitPin() {
-
-    if(enteredPin.length === 0) {
-
-        showMessage(
-            "❌ Podaj PIN."
+        komunikat(
+            "pinKomunikat",
+            "❌ PIN musi składać się z 4 cyfr."
         );
 
         return;
+
     }
 
 
-    if(wrongAttempts >= MAX_WRONG_ATTEMPTS) {
-
-        showMessage(
-            "🔒 Wykorzystano limit błędnych prób."
+    const przycisk =
+        document.querySelector(
+            "#pin.active button"
         );
 
-        return;
+
+    if (przycisk) {
+
+        przycisk.disabled = true;
+
     }
 
 
-    /*
-       DEMO:
+    try {
 
-       Na tym etapie każdy PIN jest odrzucany.
-       Prawdziwe sprawdzanie dodamy po
-       podłączeniu bazy danych.
-    */
+        const wynik = await api({
+
+            akcja: "sprawdzPIN",
+
+            pin: pin,
+
+            wydarzenie:
+                aktualneWydarzenie
+
+        });
 
 
-    wrongAttempts++;
-
-
-    if(wrongAttempts >= MAX_WRONG_ATTEMPTS) {
-
-        showMessage(
-            "🔒 Trzy błędne próby. Dalsze próby zostały zablokowane."
+        komunikat(
+            "pinKomunikat",
+            wynik.komunikat
         );
 
-    } else {
 
-        showMessage(
-            "❌ Nieprawidłowy PIN. Pozostało prób: " +
-            (MAX_WRONG_ATTEMPTS - wrongAttempts)
+        if (wynik.sukces) {
+
+            document
+                .getElementById("pinInput")
+                .value = "";
+
+
+            await pobierzRankingStrona();
+
+        }
+
+
+    }
+
+    catch (blad) {
+
+        komunikat(
+            "pinKomunikat",
+            "❌ Nie udało się połączyć z serwerem."
         );
 
     }
 
+    finally {
 
-    enteredPin = "";
+        if (przycisk) {
+
+            przycisk.disabled = false;
+
+        }
+
+    }
 
 }
 
 
-/* =====================================================
-   KOMUNIKAT
-   ===================================================== */
 
-function showMessage(text) {
-
-    document.getElementById("app").innerHTML = `
-
-        <div class="container">
-
-            <div class="logo">
-                ℹ️
-            </div>
-
-            <div class="message">
-                ${text}
-            </div>
-
-
-            <button
-                class="back-button"
-                onclick="showHome()">
-
-                ← Strona główna
-
-            </button>
-
-        </div>
-
-    `;
-}
-
-
-/* =====================================================
+/* =================================================
    START
-   ===================================================== */
+================================================= */
 
-showHome();
+pobierzRankingStrona();
+
 
 </script>
 
 </body>
+
 </html>
