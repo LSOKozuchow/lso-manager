@@ -123,6 +123,12 @@ h2 {
     transform: translateY(-2px);
 }
 
+.main-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
 .secondary-button {
     width: 100%;
 
@@ -346,51 +352,127 @@ h2 {
 <script>
 
 /* =====================================================
-   DANE DEMONSTRACYJNE
+   KONFIGURACJA API
 
-   Później te dane zostaną zastąpione Google Sheets.
+   Adres wdrożonej aplikacji internetowej Apps Script
+   (Wdróż -> Zarządzaj wdrożeniami -> URL kończący się na /exec)
    ===================================================== */
 
-const ranking = [
-    { name: "Jan Kowalski", points: 120 },
-    { name: "Piotr Nowak", points: 105 },
-    { name: "Adam Wiśniewski", points: 94 },
-    { name: "Michał Kowalczyk", points: 81 },
-    { name: "Kacper Wójcik", points: 73 }
-];
+const API_URL =
+    "https://script.google.com/macros/s/AKfycby-RUlqIOCRnJZLPtP9U3miKQrZlwnO7HFkvsVaFiz0dIlvvKVU2FMCV1METf0-0xmBtw/exec";
 
 
-/* Ustawienia demonstracyjne zbiórki */
+/* =====================================================
+   POMOCNICZA FUNKCJA JSONP
 
-let collectionAvailable = true;
+   Używana zamiast fetch(), żeby uniknąć problemów
+   z CORS przy komunikacji GitHub Pages -> Apps Script.
+   ===================================================== */
 
-let currentCollectionCode = "A12";
+function jsonp(akcja, parametry, callback) {
+
+    const nazwaCallback =
+        "cb_" + Date.now() + "_" +
+        Math.floor(Math.random() * 100000);
+
+    const wszystkieParametry =
+        Object.assign({}, parametry || {});
+
+    wszystkieParametry.akcja = akcja;
+    wszystkieParametry.callback = nazwaCallback;
+
+    const query =
+        Object.keys(wszystkieParametry)
+            .map(function(klucz) {
+                return encodeURIComponent(klucz) +
+                    "=" +
+                    encodeURIComponent(wszystkieParametry[klucz]);
+            })
+            .join("&");
+
+    const skrypt = document.createElement("script");
+
+    let zakonczone = false;
+
+    const czasOczekiwania = setTimeout(function() {
+
+        if(zakonczone) return;
+
+        zakonczone = true;
+
+        delete window[nazwaCallback];
+
+        if(skrypt.parentNode) {
+            skrypt.parentNode.removeChild(skrypt);
+        }
+
+        callback({
+            sukces: false,
+            komunikat: "❌ Brak odpowiedzi z serwera. Sprawdź połączenie z internetem."
+        });
+
+    }, 15000);
 
 
-/* Punkty */
+    window[nazwaCallback] = function(dane) {
 
-const scoring = {
-    sundayMass: 6,
-    obligatoryWeekMass: 5,
-    normalWeekMass: 3,
-    service: 4,
-    collection: 0
-};
+        if(zakonczone) return;
+
+        zakonczone = true;
+
+        clearTimeout(czasOczekiwania);
+
+        delete window[nazwaCallback];
+
+        if(skrypt.parentNode) {
+            skrypt.parentNode.removeChild(skrypt);
+        }
+
+        callback(dane);
+
+    };
+
+    skrypt.onerror = function() {
+
+        if(zakonczone) return;
+
+        zakonczone = true;
+
+        clearTimeout(czasOczekiwania);
+
+        delete window[nazwaCallback];
+
+        if(skrypt.parentNode) {
+            skrypt.parentNode.removeChild(skrypt);
+        }
+
+        callback({
+            sukces: false,
+            komunikat: "❌ Nie udało się połączyć z serwerem."
+        });
+
+    };
+
+    skrypt.src = API_URL + "?" + query;
+
+    document.body.appendChild(skrypt);
+
+}
 
 
-/* Limit błędnych PIN-ów w wersji demonstracyjnej */
+/* =====================================================
+   STAN APLIKACJI
+   ===================================================== */
 
-let wrongAttempts = 0;
+let rankingData = [];
+let rankingZaladowany = false;
+let ekranDomowyAktywny = false;
 
-const MAX_WRONG_ATTEMPTS = 3;
-
-
-/* Aktualnie wybrane wydarzenie */
+let collectionAvailable = null;
+let currentCollectionCode = "";
 
 let selectedService = "";
-
-
-/* Aktualny PIN */
+let currentEventCode = "";
 
 let enteredPin = "";
 
@@ -401,31 +483,47 @@ let enteredPin = "";
 
 function showHome() {
 
-    let rankingHTML = "";
+    ekranDomowyAktywny = true;
 
-    ranking.forEach(function(person, index) {
+    let rankingHTML;
 
-        let medal;
+    if(!rankingZaladowany) {
 
-        if(index === 0) medal = "🥇";
-        else if(index === 1) medal = "🥈";
-        else if(index === 2) medal = "🥉";
-        else medal = (index + 1) + ".";
+        rankingHTML = `<p class="small">Ładowanie...</p>`;
 
-        rankingHTML += `
-            <div class="rank">
+    } else if(rankingData.length === 0) {
 
-                <span>
-                    ${medal} ${person.name}
-                </span>
+        rankingHTML = `<p class="small">Brak danych do wyświetlenia.</p>`;
 
-                <span class="points">
-                    ${person.points} pkt
-                </span>
+    } else {
 
-            </div>
-        `;
-    });
+        rankingHTML = "";
+
+        rankingData.forEach(function(person, index) {
+
+            let medal;
+
+            if(index === 0) medal = "🥇";
+            else if(index === 1) medal = "🥈";
+            else if(index === 2) medal = "🥉";
+            else medal = (index + 1) + ".";
+
+            rankingHTML += `
+                <div class="rank">
+
+                    <span>
+                        ${medal} ${person.imie}
+                    </span>
+
+                    <span class="points">
+                        ${person.punkty} pkt
+                    </span>
+
+                </div>
+            `;
+        });
+
+    }
 
 
     document.getElementById("app").innerHTML = `
@@ -485,6 +583,25 @@ function showHome() {
         </div>
 
     `;
+
+
+    if(!rankingZaladowany) {
+
+        jsonp("ranking", {}, function(dane) {
+
+            rankingZaladowany = true;
+
+            rankingData =
+                Array.isArray(dane) ? dane : [];
+
+            if(ekranDomowyAktywny) {
+                showHome();
+            }
+
+        });
+
+    }
+
 }
 
 
@@ -494,32 +611,17 @@ function showHome() {
 
 function showAttendance() {
 
-    let collectionButton = "";
+    ekranDomowyAktywny = false;
 
-    if(collectionAvailable) {
+    let collectionButton = `
+        <button
+            class="service-button"
+            onclick="showCollection()">
 
-        collectionButton = `
-            <button
-                class="service-button"
-                onclick="showCollection()">
+            🧺 Zbiórka
 
-                🧺 Zbiórka
-
-            </button>
-        `;
-
-    } else {
-
-        collectionButton = `
-            <button
-                class="service-button disabled"
-                disabled>
-
-                🧺 Zbiórka – obecnie niedostępna
-
-            </button>
-        `;
-    }
+        </button>
+    `;
 
 
     document.getElementById("app").innerHTML = `
@@ -584,6 +686,8 @@ function showAttendance() {
 
 function showMass() {
 
+    ekranDomowyAktywny = false;
+
     selectedService = "Msza";
 
     document.getElementById("app").innerHTML = `
@@ -619,8 +723,9 @@ function showMass() {
 
 
             <button
+                id="potwierdzMszaButton"
                 class="main-button"
-                onclick="showPin('Msza')">
+                onclick="checkMassAvailability()">
 
                 POTWIERDŹ OBECNOŚĆ
 
@@ -641,11 +746,51 @@ function showMass() {
 }
 
 
+function checkMassAvailability() {
+
+    const przycisk =
+        document.getElementById("potwierdzMszaButton");
+
+    if(przycisk) {
+        przycisk.disabled = true;
+        przycisk.textContent = "Sprawdzanie...";
+    }
+
+    jsonp("sprawdzMsze", {}, function(wynik) {
+
+        if(!wynik || !wynik.dostepna) {
+
+            showMessage(
+                (wynik && wynik.komunikat) ||
+                "🔒 Obecność jest obecnie zamknięta."
+            );
+
+            return;
+        }
+
+        currentEventCode = wynik.wydarzenie;
+
+        showPin("Msza");
+
+    });
+
+}
+
+
 /* =====================================================
    NABOŻEŃSTWO
+
+   UWAGA: na razie zawsze wysyła kod wydarzenia
+   "MAJOWE". Dopóki w zakładce "Harmonogram" nie
+   pojawią się dla niego godziny, serwer będzie
+   zwracał komunikat o zamkniętej obecności.
+   To zostanie w pełni podłączone dynamicznie
+   w kolejnym etapie prac.
    ===================================================== */
 
 function showService() {
+
+    ekranDomowyAktywny = false;
 
     selectedService = "Nabożeństwo";
 
@@ -664,12 +809,13 @@ function showService() {
             <div class="card">
 
                 <h2>
-                    4 punkty
+                    Majowe
                 </h2>
 
                 <p>
-                    Za udział w nabożeństwie
-                    otrzymujesz <b>4 punkty</b>.
+                    Liczba punktów zależy
+                    od aktualnego wydarzenia
+                    ustawionego przez księdza.
                 </p>
 
             </div>
@@ -677,7 +823,7 @@ function showService() {
 
             <button
                 class="main-button"
-                onclick="showPin('Nabożeństwo')">
+                onclick="proceedNabozenstwo()">
 
                 POTWIERDŹ OBECNOŚĆ
 
@@ -698,11 +844,22 @@ function showService() {
 }
 
 
+function proceedNabozenstwo() {
+
+    currentEventCode = "MAJOWE";
+
+    showPin("Nabożeństwo");
+
+}
+
+
 /* =====================================================
    ZBIÓRKA
    ===================================================== */
 
 function showCollection() {
+
+    ekranDomowyAktywny = false;
 
     selectedService = "Zbiórka";
 
@@ -747,6 +904,7 @@ function showCollection() {
 
 
             <button
+                id="dalejZbiorkaButton"
                 class="main-button"
                 onclick="checkCollectionCode()">
 
@@ -771,21 +929,25 @@ function showCollection() {
 
 /* =====================================================
    SPRAWDZANIE NUMERU ZBIÓRKI
+
+   Weryfikacja odbywa się teraz w całości po
+   stronie serwera (Apps Script), a nie w
+   przeglądarce, żeby prawidłowy numer nie był
+   widoczny w kodzie źródłowym strony.
    ===================================================== */
 
 function checkCollectionCode() {
 
-    const input =
-        document.getElementById("collectionInput")
-        .value
-        .trim()
-        .toUpperCase();
+    const pole =
+        document.getElementById("collectionInput");
+
+    const wartosc =
+        pole.value.trim().toUpperCase();
 
 
     const format = /^[A-Z][0-9]{2}$/;
 
-
-    if(!format.test(input)) {
+    if(!format.test(wartosc)) {
 
         showMessage(
             "❌ Numer musi składać się z litery i dwóch cyfr."
@@ -795,17 +957,35 @@ function checkCollectionCode() {
     }
 
 
-    if(input !== currentCollectionCode) {
+    const przycisk =
+        document.getElementById("dalejZbiorkaButton");
 
-        showMessage(
-            "❌ Nieprawidłowy numer zbiórki."
-        );
-
-        return;
+    if(przycisk) {
+        przycisk.disabled = true;
+        przycisk.textContent = "Sprawdzanie...";
     }
 
+    jsonp(
+        "sprawdzZbiorke",
+        { numer: wartosc },
+        function(wynik) {
 
-    showPin("Zbiórka");
+            if(!wynik || !wynik.sukces) {
+
+                showMessage(
+                    (wynik && wynik.komunikat) ||
+                    "❌ Nieprawidłowy numer zbiórki."
+                );
+
+                return;
+            }
+
+            currentEventCode = "ZBIORKA";
+
+            showPin("Zbiórka");
+
+        }
+    );
 
 }
 
@@ -815,6 +995,8 @@ function checkCollectionCode() {
    ===================================================== */
 
 function showScoring() {
+
+    ekranDomowyAktywny = false;
 
     document.getElementById("app").innerHTML = `
 
@@ -854,7 +1036,7 @@ function showScoring() {
 
                 <div class="score-row">
                     <span>🌸 Nabożeństwo</span>
-                    <b>4 pkt</b>
+                    <b>zależnie od wydarzenia</b>
                 </div>
 
                 <div class="score-row">
@@ -885,6 +1067,8 @@ function showScoring() {
 
 function showSettings() {
 
+    ekranDomowyAktywny = false;
+
     document.getElementById("app").innerHTML = `
 
         <div class="container">
@@ -906,8 +1090,7 @@ function showSettings() {
                 </h2>
 
                 <p>
-                    Funkcja ustawień będzie
-                    dostępna wkrótce.
+                    Już wkrótce!
                 </p>
 
             </div>
@@ -932,6 +1115,8 @@ function showSettings() {
    ===================================================== */
 
 function showPin(service) {
+
+    ekranDomowyAktywny = false;
 
     selectedService = service;
 
@@ -1016,6 +1201,7 @@ function showPin(service) {
                         onclick="pinKey('0')">0</button>
 
                     <button
+                        id="zatwierdzPinButton"
                         class="pin-key"
                         onclick="submitPin()">✓</button>
 
@@ -1085,10 +1271,15 @@ function updatePinDisplay() {
 
 
 /* =====================================================
-   WERYFIKACJA PIN – WERSJA DEMONSTRACYJNA
+   WERYFIKACJA PIN
 
-   Prawdziwa weryfikacja będzie wykonywana
-   przez serwer po podłączeniu Google Sheets.
+   PIN oraz punkty są w całości sprawdzane
+   i przyznawane po stronie serwera (Apps Script),
+   zgodnie z arkuszami "Ministranci" i "Historia".
+
+   UWAGA: limit błędnych prób dziennie (3) nie jest
+   jeszcze wymuszany po stronie serwera - to osobny,
+   kolejny etap prac (patrz dokumentacja, Etap F).
    ===================================================== */
 
 function submitPin() {
@@ -1102,46 +1293,38 @@ function submitPin() {
         return;
     }
 
+    const przycisk =
+        document.getElementById("zatwierdzPinButton");
 
-    if(wrongAttempts >= MAX_WRONG_ATTEMPTS) {
-
-        showMessage(
-            "🔒 Wykorzystano limit błędnych prób."
-        );
-
-        return;
+    if(przycisk) {
+        przycisk.disabled = true;
     }
 
+    jsonp(
+        "sprawdzPIN",
+        {
+            pin: enteredPin,
+            wydarzenie: currentEventCode
+        },
+        function(wynik) {
 
-    /*
-       DEMO:
+            enteredPin = "";
 
-       Na tym etapie każdy PIN jest odrzucany.
-       Prawdziwe sprawdzanie dodamy po
-       podłączeniu bazy danych.
-    */
+            if(wynik && wynik.sukces) {
 
+                // Wymuszenie ponownego pobrania
+                // rankingu przy następnej wizycie
+                // na stronie głównej.
+                rankingZaladowany = false;
+            }
 
-    wrongAttempts++;
+            showMessage(
+                (wynik && wynik.komunikat) ||
+                "❌ Wystąpił błąd. Spróbuj ponownie."
+            );
 
-
-    if(wrongAttempts >= MAX_WRONG_ATTEMPTS) {
-
-        showMessage(
-            "🔒 Trzy błędne próby. Dalsze próby zostały zablokowane."
-        );
-
-    } else {
-
-        showMessage(
-            "❌ Nieprawidłowy PIN. Pozostało prób: " +
-            (MAX_WRONG_ATTEMPTS - wrongAttempts)
-        );
-
-    }
-
-
-    enteredPin = "";
+        }
+    );
 
 }
 
@@ -1151,6 +1334,8 @@ function submitPin() {
    ===================================================== */
 
 function showMessage(text) {
+
+    ekranDomowyAktywny = false;
 
     document.getElementById("app").innerHTML = `
 
